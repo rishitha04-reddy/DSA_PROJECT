@@ -1,0 +1,185 @@
+console.log("====== AURA EVENTS DSA DEMO ======");
+
+/* -------------------------
+1. ARRAY / LIST
+Store different event types
+------------------------- */
+
+let events = [
+    {name:"Wedding", location:"Udaipur Palace", guests:500},
+    {name:"Haldi Ceremony", location:"Hyderabad", guests:150},
+    {name:"Sangeet Night", location:"Delhi", guests:300},
+    {name:"Mehndi Function", location:"Mumbai", guests:200},
+    {name:"Corporate Event", location:"Bangalore", guests:400}
+];
+
+console.log("Event List (Array):");
+console.log(events);
+
+
+
+/* -------------------------
+2. STACK (LIFO)
+Used for Undo Event Booking
+------------------------- */
+
+class Stack{
+    constructor(){
+        this.stack=[];
+    }
+
+    push(data){
+        this.stack.push(data);
+        console.log("Event Booking Added:",data);
+    }
+
+    pop(){
+        let removed=this.stack.pop();
+        console.log("Booking Cancelled:",removed);
+    }
+
+    display(){
+        console.log("Current Bookings:",this.stack);
+    }
+}
+
+let eventStack = new Stack();
+
+eventStack.push("Wedding booked for Ananya");
+eventStack.push("Sangeet booked for Rahul");
+
+eventStack.pop();
+eventStack.display();
+
+
+
+/* -------------------------
+3. QUEUE (FIFO)
+Handle event requests
+------------------------- */
+
+class Queue{
+    constructor(){
+        this.queue=[];
+    }
+
+    enqueue(data){
+        this.queue.push(data);
+        console.log("Event Request Added:",data);
+    }
+
+    dequeue(){
+        let served=this.queue.shift();
+        console.log("Event Request Processed:",served);
+    }
+
+    display(){
+        console.log("Pending Event Requests:",this.queue);
+    }
+}
+
+let eventQueue = new Queue();
+
+eventQueue.enqueue("Priya requested Mehndi Event");
+eventQueue.enqueue("Arjun requested Haldi Ceremony");
+
+eventQueue.dequeue();
+eventQueue.display();
+
+
+
+/* -------------------------
+4. SEARCHING
+Find event by name
+------------------------- */
+
+function searchEvent(name){
+
+    for(let i=0;i<events.length;i++){
+
+        if(events[i].name === name){
+            console.log("Event Found:",events[i]);
+            return;
+        }
+
+    }
+
+    console.log("Event Not Found");
+}
+
+searchEvent("Wedding");
+
+
+
+/* -------------------------
+5. SORTING
+Sort events by guest count
+------------------------- */
+
+function sortEvents(){
+
+    events.sort((a,b)=>a.guests-b.guests);
+
+    console.log("Events Sorted by Guest Count:");
+    console.log(events);
+}
+
+sortEvents();
+
+
+
+/* -------------------------
+6. LINKED LIST
+Store event service steps
+------------------------- */
+
+class Node{
+    constructor(data){
+        this.data=data;
+        this.next=null;
+    }
+}
+
+class LinkedList{
+    constructor(){
+        this.head=null;
+    }
+
+    addStep(data){
+        let newNode=new Node(data);
+
+        if(!this.head){
+            this.head=newNode;
+        }else{
+            let temp=this.head;
+            while(temp.next){
+                temp=temp.next;
+            }
+            temp.next=newNode;
+        }
+    }
+
+    display(){
+        let temp=this.head;
+        console.log("Event Planning Steps:");
+
+        while(temp){
+            console.log(temp.data);
+            temp=temp.next;
+        }
+    }
+}
+
+let eventSteps = new LinkedList();
+
+eventSteps.addStep("Venue Selection");
+eventSteps.addStep("Decoration Planning");
+eventSteps.addStep("Catering Arrangement");
+eventSteps.addStep("Entertainment Setup");
+eventSteps.addStep("Photography & Videography");
+
+eventSteps.display();
+
+
+
+console.log("====== AURA EVENTS DSA DEMO COMPLETE ======");
